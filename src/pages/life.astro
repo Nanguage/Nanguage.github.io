@@ -35,8 +35,14 @@ import { photos } from '../data/photos';
 
   <dialog class="lightbox" id="lightbox">
     <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
     <img class="lightbox__img" id="lightbox-img" src="" alt="" />
-    <p class="lightbox__caption" id="lightbox-caption"></p>
+    <p class="lightbox__caption"><span id="lightbox-caption"></span><span class="lightbox__count" id="lightbox-count"></span></p>
   </dialog>
 
   <script is:inline>
@@ -45,20 +51,48 @@ import { photos } from '../data/photos';
       if (!dlg || typeof dlg.showModal !== 'function') return;
       var img = document.getElementById('lightbox-img');
       var cap = document.getElementById('lightbox-caption');
-      document.querySelectorAll('.gallery__btn').forEach(function (b) {
+      var count = document.getElementById('lightbox-count');
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.gallery__btn'));
+      var cur = 0;
+      function show(i) {
+        var n = btns.length;
+        cur = ((i % n) + n) % n;
+        var b = btns[cur];
+        var c = b.getAttribute('data-caption') || '';
+        img.setAttribute('src', b.getAttribute('data-src'));
+        img.setAttribute('alt', c);
+        cap.textContent = c;
+        count.textContent = cur + 1 + ' / ' + n;
+        [cur - 1, cur + 1].forEach(function (k) {
+          new Image().src = btns[((k % n) + n) % n].getAttribute('data-src');
+        });
+      }
+      btns.forEach(function (b, i) {
         b.addEventListener('click', function () {
-          var c = b.getAttribute('data-caption') || '';
-          img.setAttribute('src', b.getAttribute('data-src'));
-          img.setAttribute('alt', c);
-          cap.textContent = c;
+          show(i);
           dlg.showModal();
         });
       });
-      document.getElementById('lightbox-close').addEventListener('click', function () {
-        dlg.close();
-      });
+      document.getElementById('lightbox-prev').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('lightbox-next').addEventListener('click', function () { show(cur + 1); });
+      document.getElementById('lightbox-close').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (e) {
         if (e.target === dlg) dlg.close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!dlg.open) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      });
+      var x0 = null, y0 = null;
+      dlg.addEventListener('touchstart', function (e) {
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      dlg.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        x0 = null;
       });
     })();
   </script>
