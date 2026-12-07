@@ -4,6 +4,10 @@ export type NewsItem = { date: string; html: string };
 // Replace with talks, papers, releases, awards — keep them specific.
 export const news: NewsItem[] = [
   {
+    date: '2026.10',
+    html: 'Posted the <a href="https://www.biorxiv.org/content/10.64898/2026.10.18.759996v1">U-Chrom</a> preprint on bioRxiv: one framework for single-cell and spatial 3D genome data.',
+  },
+  {
     date: '2026.05',
     html: 'Invited online talk at the <a href="https://www.youtube.com/watch?v=XsFjKteXxJ4">Sydney Precision Data Science Centre</a>.',
   },

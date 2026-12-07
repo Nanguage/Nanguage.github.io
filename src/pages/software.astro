@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import { projects } from '../data/projects';
+import { site } from '../data/site';
 
 const cats = [
-  { key: 'science', title: 'Science' },
-  { key: 'tool', title: 'Tool' },
+  { key: 'science', title: 'Research software' },
+  { key: 'u-science', title: 'U-Science' },
+  { key: 'tool', title: 'Developer tools' },
   { key: 'fun', title: 'Fun' },
 ];
 ---
@@ -23,8 +25,19 @@ const cats = [
         const highlights = items.filter((p) => p.highlight);
         const rest = items.filter((p) => !p.highlight);
         return (
-          <section class="sw-cat">
-            <h2 class="sw-cat__title">{cat.title}</h2>
+          <section class:list={['sw-cat', { 'sw-org': cat.key === 'u-science' }]}>
+            {cat.key === 'u-science' ? (
+              <header class="org-head" id="u-science">
+                <img class="org-head__logo" src="/assets/img/u-science.png" alt="" width="56" height="56" />
+                <div>
+                  <p class="org-head__eyebrow">Open-source initiative</p>
+                  <h2 class="org-head__name"><a href={site.org.url} target="_blank" rel="noopener">U-Science</a></h2>
+                  <p class="org-head__desc">An initiative building general-purpose tools for science. Each starts from a real research question, comes with a paper, and is free and MIT-licensed for others to build on. <a href={site.org.url} target="_blank" rel="noopener">Website ↗</a> <a href={site.org.github} target="_blank" rel="noopener">GitHub ↗</a></p>
+                </div>
+              </header>
+            ) : (
+              <h2 class="sw-cat__title">{cat.title}</h2>
+            )}
             {highlights.length > 0 && (
               <div class="features">
                 {highlights.map((p) => (

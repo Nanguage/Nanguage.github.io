@@ -424,3 +424,15 @@ code, pre, kbd { font-family: var(--font-mono); }
   .nav-links a { padding: 11px 10px; font-size: 1.02rem; border-radius: 8px; }
   .nav-links a.active { background: var(--accent-soft); }
 }
+
+.sw-org { padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--accent-soft); }
+.org-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.org-head__logo { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 14px; }
+.org-head__eyebrow { margin: 0; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.org-head__name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 560; margin: 2px 0 4px; }
+.org-head__name a { color: var(--ink); }
+.org-head__name a:hover { color: var(--accent); text-decoration: none; }
+.org-head__desc { color: var(--muted); font-size: .95rem; margin: 0; max-width: 72ch; }
+.org-head__desc a { margin-left: .5em; white-space: nowrap; }
+@media (max-width: 640px) { .sw-org { padding: 14px; } .org-head__logo { width: 44px; height: 44px; } }
+.topic-row__sub { color: var(--muted); font-size: .82rem; margin-top: 5px; }

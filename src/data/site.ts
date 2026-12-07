@@ -18,5 +18,12 @@ export const site = {
   orcid: '', // e.g. '0000-0000-0000-0000'
   photo: '/assets/img/avatar.jpg',
   repo: 'Nanguage/Nanguage.github.io',
+  org: {
+    name: 'U-Science',
+    url: 'https://u-science-lab.github.io/',
+    github: 'https://github.com/u-science-lab',
+    tagline: 'Open, general-purpose tools for science',
+    image: '/software/uscience.png',
+  },
   analyticsId: 'G-ETFXPV2DFP',
 };

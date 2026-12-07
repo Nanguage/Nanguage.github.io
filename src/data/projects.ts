@@ -7,9 +7,11 @@ export type Project = {
   color?: string;
   stars?: number;
   repo?: string; // GitHub link, when `url` points to a website
+  demo?: string; // live demo / online app
+  urlLabel?: string; // label for `url` on feature cards (default Website / GitHub)
   image?: string; // thumbnail for highlighted cards
   highlight?: boolean; // large featured card with image
-  category?: 'science' | 'tool' | 'fun';
+  category?: 'science' | 'u-science' | 'tool' | 'fun';
   featured?: boolean; // shown on the homepage
 };
 
@@ -25,7 +27,7 @@ export const projects: Project[] = [
     image: '/software/pantheonos.png',
     lang: 'Python',
     color: '#3572A5',
-    stars: 473,
+    stars: 498,
     highlight: true,
     featured: true,
   },
@@ -48,21 +50,22 @@ export const projects: Project[] = [
     desc: 'Jupyter-based genomic data visualization toolkit for Hi-C, ChIP-seq, and tracks.',
     lang: 'Python',
     color: '#3572A5',
-    stars: 260,
+    stars: 261,
     highlight: true,
     featured: true,
   },
   {
     name: 'U-FISH',
-    category: 'science',
-    url: 'https://ufish-team.github.io/#/',
-    repo: 'https://github.com/UFISH-Team/U-FISH',
-    tagline: 'Deep-learning spot detection for FISH images',
-    desc: 'Deep-learning based spot detection for FISH microscopy images.',
+    category: 'u-science',
+    url: 'https://u-fish.readthedocs.io/en/latest/',
+    urlLabel: 'Docs',
+    repo: 'https://github.com/u-science-lab/U-FISH',
+    tagline: 'Find the signal. Keep the detail.',
+    desc: 'Deep-learning spot detection for FISH images of any background, in 2D and 3D. Published in Genome Biology (2025).',
     image: '/software/ufish.png',
     lang: 'Python',
     color: '#3572A5',
-    stars: 34,
+    stars: 35,
     highlight: true,
     featured: true,
   },
@@ -100,15 +103,31 @@ export const projects: Project[] = [
   },
   {
     name: 'U-Probe',
-    category: 'science',
+    category: 'u-science',
     url: 'https://www.u-probe.org/',
-    repo: 'https://github.com/UFISH-Team/U-Probe',
-    tagline: 'Universal, agentic probe design for spatial omics',
-    desc: 'Universal and agentic probe design tool for imaging-based spatial omics.',
+    repo: 'https://github.com/u-science-lab/U-Probe',
+    tagline: 'Your experiment. Your probe architecture.',
+    desc: 'Universal, agentic probe design for imaging-based spatial omics: describe the probe parts in YAML, and U-Probe assembles and checks the candidates.',
     image: '/software/uprobe.png',
     lang: 'Python',
     color: '#3572A5',
-    stars: 4,
+    stars: 6,
+    highlight: true,
+    featured: true,
+  },
+  {
+    name: 'U-Chrom',
+    category: 'u-science',
+    url: 'https://u-chrom-docs.u-science.org',
+    urlLabel: 'Docs',
+    repo: 'https://github.com/u-science-lab/U-Chrom',
+    demo: 'https://uchrom-browser.u-science.org',
+    tagline: 'Every 3D genome assay. One toolkit.',
+    desc: 'A unified framework for single-cell and spatial 3D genome data: chromatin tracing, seqFISH+ and Hi-C of every kind in one data model, with a browser you can try online.',
+    image: '/software/uchrom.png',
+    lang: 'Python',
+    color: '#3572A5',
+    stars: 6,
     highlight: true,
     featured: true,
   },
@@ -149,7 +168,7 @@ export const projects: Project[] = [
     desc: 'Generate CLI, Qt GUI, and Dash web-app interfaces from one Python function.',
     lang: 'Python',
     color: '#3572A5',
-    stars: 41,
+    stars: 40,
   },
   {
     name: 'Rainbow-Fart-MBG',

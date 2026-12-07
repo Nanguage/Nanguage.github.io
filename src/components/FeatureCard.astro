@@ -3,7 +3,7 @@ import type { Project } from '../data/projects';
 const { project } = Astro.props as { project: Project };
 const imageDark = project.image?.replace('.png', '-dark.png');
 const primaryIsRepo = project.url.includes('github.com');
-const primaryLabel = primaryIsRepo ? 'GitHub' : 'Website';
+const primaryLabel = project.urlLabel ?? (primaryIsRepo ? 'GitHub' : 'Website');
 ---
 <article class="feature">
   {project.image && (
@@ -22,6 +22,7 @@ const primaryLabel = primaryIsRepo ? 'GitHub' : 'Website';
     <p class="feature__desc">{project.desc}</p>
     <div class="feature__links">
       <a href={project.url} target="_blank" rel="noopener">{primaryLabel} ↗</a>
+      {project.demo && <a href={project.demo} target="_blank" rel="noopener">Try it ↗</a>}
       {project.repo && <a href={project.repo} target="_blank" rel="noopener">GitHub ↗</a>}
       {project.stars && <span class="feature__stars">★ {project.stars}</span>}
     </div>

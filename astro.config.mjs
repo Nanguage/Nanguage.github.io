@@ -8,6 +8,8 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: 'https://nanguage.github.io',
   integrations: [sitemap()],
+  // Astro 7's compressor drops the space at a line break before an inline link ("in the<a>").
+  compressHTML: false,
   // Images live in public/ and are referenced directly, so skip the
   // sharp-based optimizer entirely.
   image: { service: { entrypoint: 'astro/assets/services/noop' } },
